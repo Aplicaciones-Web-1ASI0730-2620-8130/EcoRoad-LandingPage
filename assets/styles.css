@@ -56,6 +56,7 @@ img {
     z-index: 1000;
 
     background: rgba(255, 255, 255, 0.97);
+
     border-bottom: 1px solid #e7e7e7;
 }
 
@@ -73,11 +74,12 @@ img {
 }
 
 
-/* LOGO */
+/* ================= LOGO ================= */
 
 .logo {
     display: flex;
     align-items: center;
+
     gap: 10px;
 }
 
@@ -88,6 +90,7 @@ img {
 .logo-title {
     font-size: 22px;
     font-weight: 800;
+
     color: #173d2b;
 }
 
@@ -101,13 +104,14 @@ img {
     margin-top: -4px;
 
     font-size: 7px;
+
     letter-spacing: 0.7px;
 
     color: #7a8391;
 }
 
 
-/* NAVIGATION */
+/* ================= LINKS ================= */
 
 .nav-links {
     display: flex;
@@ -127,15 +131,18 @@ img {
 }
 
 
-/* NAV ACTIONS */
+/* ================= NAV ACTIONS ================= */
 
 .nav-actions {
     display: flex;
     align-items: center;
-    gap: 20px;
+
+    gap: 12px;
 }
 
 .signin {
+    margin-right: 8px;
+
     font-size: 14px;
 }
 
@@ -146,17 +153,22 @@ img {
 
 .btn {
     display: inline-flex;
+
     align-items: center;
     justify-content: center;
 
     padding: 13px 24px;
 
     border: none;
+
     border-radius: 10px;
 
     font-weight: 600;
 
-    transition: 0.2s;
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s,
+        background 0.2s;
 }
 
 .btn:hover {
@@ -168,7 +180,13 @@ img {
 .btn-dark,
 .btn-primary {
     background: #075f3b;
+
     color: white;
+}
+
+.btn-dark:hover,
+.btn-primary:hover {
+    background: #064c31;
 }
 
 .btn-outline {
@@ -181,16 +199,67 @@ img {
 
 
 /* =========================================================
+   LANGUAGE BUTTON
+   ========================================================= */
+
+.language-btn {
+    height: 46px;
+
+    padding: 0 15px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    border: 1px solid #0b6848;
+
+    border-radius: 10px;
+
+    background: white;
+
+    color: #075f3b;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    transition:
+        background 0.2s,
+        color 0.2s,
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+.language-btn:hover {
+    background: #eafaf4;
+
+    color: #064c31;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+}
+
+
+/* =========================================================
    HERO
    ========================================================= */
 
 .hero {
     padding: 70px 0 40px;
+
     text-align: center;
 }
 
 .hero-badge {
     display: inline-flex;
+
     align-items: center;
 
     gap: 8px;
@@ -200,6 +269,7 @@ img {
     border-radius: 30px;
 
     background: #eafaf4;
+
     color: #08704c;
 
     font-size: 13px;
@@ -208,6 +278,8 @@ img {
 .hero-badge span {
     width: 8px;
     height: 8px;
+
+    flex-shrink: 0;
 
     border-radius: 50%;
 
@@ -218,7 +290,9 @@ img {
     margin-top: 25px;
 
     font-size: clamp(38px, 5vw, 64px);
+
     line-height: 1.05;
+
     letter-spacing: -2px;
 
     color: #0e5b3b;
@@ -236,6 +310,7 @@ img {
 
 .hero-buttons {
     display: flex;
+
     justify-content: center;
 
     gap: 15px;
@@ -244,7 +319,7 @@ img {
 }
 
 
-/* HERO IMAGE */
+/* ================= HERO IMAGE ================= */
 
 .hero-image {
     position: relative;
@@ -271,7 +346,7 @@ img {
 }
 
 
-/* TELEMETRY */
+/* ================= TELEMETRY ================= */
 
 .telemetry-bar {
     position: absolute;
@@ -280,6 +355,7 @@ img {
     left: 25px;
 
     display: flex;
+
     align-items: center;
 
     gap: 11px;
@@ -317,6 +393,7 @@ img {
 
 .section {
     padding: 100px 0;
+
     border-top: 1px solid #ececec;
 }
 
@@ -332,6 +409,7 @@ img {
     margin-bottom: 18px;
 
     font-size: clamp(30px, 4vw, 42px);
+
     line-height: 1.15;
 
     color: #0d5a39;
@@ -369,6 +447,7 @@ img {
     margin: auto;
 
     display: grid;
+
     grid-template-columns: repeat(2, 1fr);
 
     gap: 25px;
@@ -397,6 +476,7 @@ img {
     margin-bottom: 25px;
 
     display: grid;
+
     place-items: center;
 
     border-radius: 10px;
@@ -408,6 +488,7 @@ img {
 
 .solution-card h3 {
     margin-bottom: 12px;
+
     color: #145d3d;
 }
 
@@ -421,6 +502,7 @@ img {
 
 .card-footer {
     margin-top: 20px;
+
     padding-top: 17px;
 
     border-top: 1px solid #dde8e3;
@@ -445,6 +527,7 @@ img {
     margin: auto;
 
     display: grid;
+
     grid-template-columns: repeat(2, 1fr);
 
     gap: 28px;
@@ -456,13 +539,14 @@ img {
     background: white;
 
     border: 1px solid #dedede;
+
     border-radius: 14px;
 
     box-shadow: 0 4px 9px rgba(0, 0, 0, 0.08);
 }
 
 
-/* BENEFIT IMAGES */
+/* ================= BENEFIT IMAGES ================= */
 
 .benefit-image {
     position: relative;
@@ -483,7 +567,7 @@ img {
 }
 
 
-/* 100% COMPLIANCE */
+/* ================= COMPLIANCE ================= */
 
 .compliance {
     position: absolute;
@@ -504,7 +588,7 @@ img {
 }
 
 
-/* EXPERT BADGE */
+/* ================= EXPERT BADGE ================= */
 
 .expert-badge {
     position: absolute;
@@ -527,12 +611,13 @@ img {
 }
 
 
-/* BENEFIT GREEN */
+/* ================= GREEN BENEFIT ================= */
 
 .benefit-dark {
     height: 240px;
 
     display: flex;
+
     flex-direction: column;
 
     align-items: center;
@@ -540,11 +625,12 @@ img {
 
     gap: 12px;
 
-    background: linear-gradient(
-        135deg,
-        #0b6848,
-        #073b31
-    );
+    background:
+        linear-gradient(
+            135deg,
+            #0b6848,
+            #073b31
+        );
 
     color: white;
 }
@@ -553,21 +639,24 @@ img {
     color: #2bdca8;
 
     font-size: 10px;
+
     letter-spacing: 1px;
 }
 
 .benefit-dark strong {
     font-size: 16px;
+
     text-align: center;
 }
 
 
-/* BENEFIT BLUE */
+/* ================= BLUE BENEFIT ================= */
 
 .benefit-blue {
     height: 240px;
 
     display: flex;
+
     flex-direction: column;
 
     align-items: center;
@@ -575,11 +664,12 @@ img {
 
     gap: 12px;
 
-    background: linear-gradient(
-        135deg,
-        #111d34,
-        #0a1324
-    );
+    background:
+        linear-gradient(
+            135deg,
+            #111d34,
+            #0a1324
+        );
 
     color: white;
 }
@@ -588,16 +678,18 @@ img {
     color: #19d8a0;
 
     font-size: 10px;
+
     letter-spacing: 1px;
 }
 
 .benefit-blue strong {
     font-size: 16px;
+
     text-align: center;
 }
 
 
-/* BENEFIT ICONS */
+/* ================= BENEFIT ICONS ================= */
 
 .benefit-icon {
     width: 55px;
@@ -609,7 +701,7 @@ img {
 }
 
 
-/* BENEFIT CONTENT */
+/* ================= BENEFIT CONTENT ================= */
 
 .benefit-content {
     padding: 26px;
@@ -643,6 +735,7 @@ img {
 
 .features-layout {
     display: grid;
+
     grid-template-columns: 1fr 1fr;
 
     align-items: center;
@@ -651,7 +744,7 @@ img {
 }
 
 
-/* VIDEO */
+/* ================= VIDEO ================= */
 
 .video-demo {
     position: relative;
@@ -666,6 +759,7 @@ img {
     overflow: hidden;
 
     border: 9px solid #ecd8af;
+
     border-radius: 18px;
 
     background:
@@ -700,6 +794,7 @@ img {
     height: 55px;
 
     border: none;
+
     border-radius: 14px;
 
     background: #ef2727;
@@ -717,6 +812,7 @@ img {
     right: 0;
 
     display: flex;
+
     justify-content: space-between;
 
     gap: 10px;
@@ -731,10 +827,11 @@ img {
 }
 
 
-/* FEATURES LIST */
+/* ================= FEATURE LIST ================= */
 
 .feature-list {
     display: flex;
+
     flex-direction: column;
 
     gap: 15px;
@@ -746,6 +843,7 @@ img {
     background: white;
 
     border: 1px solid #dedede;
+
     border-radius: 11px;
 
     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.07);
@@ -755,6 +853,7 @@ img {
     width: 100%;
 
     display: flex;
+
     justify-content: space-between;
 
     gap: 15px;
@@ -787,6 +886,7 @@ img {
 
 .testimonials-grid {
     display: grid;
+
     grid-template-columns: repeat(3, 1fr);
 
     gap: 28px;
@@ -798,6 +898,7 @@ img {
     background: white;
 
     border: 1px solid #ddd;
+
     border-radius: 13px;
 }
 
@@ -821,6 +922,7 @@ img {
     margin-top: 15px;
 
     display: flex;
+
     align-items: center;
 
     gap: 14px;
@@ -843,6 +945,7 @@ img {
 
 .billing-switch {
     display: flex;
+
     justify-content: center;
 
     margin-bottom: 50px;
@@ -868,14 +971,16 @@ img {
 
 .billing.active {
     background: #183f38;
+
     color: white;
 }
 
 
-/* PRICING GRID */
+/* ================= PRICING GRID ================= */
 
 .pricing-grid {
     display: grid;
+
     grid-template-columns: repeat(3, 1fr);
 
     align-items: center;
@@ -893,6 +998,7 @@ img {
     background: white;
 
     border: 1px solid #ddd;
+
     border-radius: 20px;
 }
 
@@ -931,6 +1037,7 @@ img {
     padding: 13px;
 
     border: none;
+
     border-radius: 10px;
 
     font-weight: 700;
@@ -944,6 +1051,7 @@ img {
 
 .price-card ul {
     display: flex;
+
     flex-direction: column;
 
     gap: 11px;
@@ -954,7 +1062,7 @@ img {
 }
 
 
-/* PROFESSIONAL */
+/* ================= PROFESSIONAL ================= */
 
 .featured-plan {
     transform: scale(1.05);
@@ -996,11 +1104,13 @@ img {
 
 .professional {
     background: #11bd87;
+
     color: #0b3529;
 }
 
 .enterprise {
     background: #0f613f;
+
     color: white;
 }
 
@@ -1019,6 +1129,7 @@ img {
     margin: auto;
 
     display: grid;
+
     grid-template-columns: repeat(3, 1fr);
 
     gap: 28px;
@@ -1032,6 +1143,7 @@ img {
     background: white;
 
     border: 1px solid #ddd;
+
     border-radius: 18px;
 
     text-align: center;
@@ -1091,11 +1203,12 @@ img {
 
     border-radius: 22px;
 
-    background: linear-gradient(
-        120deg,
-        #064c31,
-        #163934
-    );
+    background:
+        linear-gradient(
+            120deg,
+            #064c31,
+            #163934
+        );
 
     color: white;
 
@@ -1106,6 +1219,7 @@ img {
     margin-bottom: 18px;
 
     font-size: 34px;
+
     line-height: 1.15;
 }
 
@@ -1125,6 +1239,7 @@ img {
 
 .btn-light {
     background: #1dd3a0;
+
     color: #072e25;
 }
 
@@ -1152,17 +1267,18 @@ img {
 }
 
 
-/* FOOTER GRID */
+/* ================= FOOTER GRID ================= */
 
 .footer-grid {
     display: grid;
+
     grid-template-columns: 2fr 1fr 1.5fr 1.5fr;
 
     gap: 55px;
 }
 
 
-/* FOOTER BRAND */
+/* ================= FOOTER BRAND ================= */
 
 .footer-brand {
     max-width: 320px;
@@ -1170,6 +1286,7 @@ img {
 
 .footer-logo {
     display: flex;
+
     align-items: center;
 
     gap: 10px;
@@ -1182,6 +1299,7 @@ img {
     height: 38px;
 
     display: flex;
+
     align-items: center;
     justify-content: center;
 
@@ -1212,6 +1330,7 @@ img {
     color: #8f99aa;
 
     font-size: 12px;
+
     line-height: 1.7;
 }
 
@@ -1222,7 +1341,7 @@ img {
 }
 
 
-/* FOOTER COLUMNS */
+/* ================= FOOTER COLUMNS ================= */
 
 .footer-column h4 {
     margin-bottom: 18px;
@@ -1230,6 +1349,7 @@ img {
     color: white;
 
     font-size: 12px;
+
     letter-spacing: 0.3px;
 }
 
@@ -1239,6 +1359,7 @@ img {
     color: #8f99aa;
 
     font-size: 11px;
+
     line-height: 1.6;
 }
 
@@ -1262,7 +1383,7 @@ img {
 }
 
 
-/* FOOTER BOTTOM */
+/* ================= FOOTER BOTTOM ================= */
 
 .footer-bottom {
     width: min(1200px, 90%);
@@ -1274,7 +1395,9 @@ img {
     border-top: 1px solid #21304b;
 
     display: flex;
+
     justify-content: space-between;
+
     align-items: center;
 
     gap: 20px;
@@ -1307,6 +1430,33 @@ img {
    RESPONSIVE - TABLET
    ========================================================= */
 
+@media (max-width: 1100px) {
+
+    .navbar {
+        gap: 18px;
+    }
+
+    .nav-links {
+        gap: 18px;
+
+        font-size: 13px;
+    }
+
+    .nav-actions {
+        gap: 8px;
+    }
+
+    .btn-dark {
+        padding: 12px 17px;
+    }
+
+    .language-btn {
+        padding: 0 12px;
+    }
+
+}
+
+
 @media (max-width: 900px) {
 
     .container {
@@ -1314,7 +1464,7 @@ img {
     }
 
 
-    /* NAVBAR */
+    /* ================= NAVBAR ================= */
 
     .navbar {
         min-height: 70px;
@@ -1331,7 +1481,7 @@ img {
     }
 
 
-    /* HERO */
+    /* ================= HERO ================= */
 
     .hero {
         padding-top: 50px;
@@ -1350,7 +1500,7 @@ img {
     }
 
 
-    /* SOLUTIONS */
+    /* ================= SOLUTIONS ================= */
 
     .solutions-grid {
         grid-template-columns: 1fr;
@@ -1361,21 +1511,21 @@ img {
     }
 
 
-    /* BENEFITS */
+    /* ================= BENEFITS ================= */
 
     .benefits-grid {
         grid-template-columns: 1fr;
     }
 
 
-    /* FEATURES */
+    /* ================= FEATURES ================= */
 
     .features-layout {
         grid-template-columns: 1fr;
     }
 
 
-    /* TESTIMONIALS */
+    /* ================= TESTIMONIALS ================= */
 
     .testimonials-grid {
         grid-template-columns: 1fr;
@@ -1386,7 +1536,7 @@ img {
     }
 
 
-    /* PRICING */
+    /* ================= PRICING ================= */
 
     .pricing-grid {
         grid-template-columns: 1fr;
@@ -1401,14 +1551,14 @@ img {
     }
 
 
-    /* TEAM */
+    /* ================= TEAM ================= */
 
     .team-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
 
-    /* FOOTER */
+    /* ================= FOOTER ================= */
 
     .footer-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1425,7 +1575,7 @@ img {
 
 @media (max-width: 600px) {
 
-    /* GENERAL */
+    /* ================= GENERAL ================= */
 
     .container {
         width: 90%;
@@ -1436,24 +1586,24 @@ img {
     }
 
 
-    /* NAVBAR */
+    /* ================= NAVBAR ================= */
 
     .navbar {
         min-height: 64px;
 
-        gap: 10px;
-    }
-
-    .logo {
         gap: 6px;
     }
 
+    .logo {
+        gap: 5px;
+    }
+
     .logo-icon {
-        font-size: 22px;
+        font-size: 21px;
     }
 
     .logo-title {
-        font-size: 18px;
+        font-size: 17px;
     }
 
     .logo small {
@@ -1465,7 +1615,7 @@ img {
     }
 
     .nav-actions {
-        gap: 8px;
+        gap: 6px;
     }
 
     .nav-actions .signin {
@@ -1473,24 +1623,39 @@ img {
     }
 
     .btn-dark {
-        padding: 9px 12px;
+        padding: 9px 11px;
 
-        font-size: 11px;
+        border-radius: 8px;
+
+        font-size: 10px;
     }
 
 
-    /* HERO */
+    /* LANGUAGE */
+
+    .language-btn {
+        height: 36px;
+
+        padding: 0 9px;
+
+        border-radius: 8px;
+
+        font-size: 10px;
+    }
+
+
+    /* ================= HERO ================= */
 
     .hero {
         padding: 40px 0 20px;
     }
 
     .hero-badge {
+        max-width: 95%;
+
         padding: 6px 10px;
 
         font-size: 10px;
-
-        max-width: 95%;
     }
 
     .hero h1 {
@@ -1543,7 +1708,7 @@ img {
     }
 
 
-    /* SECTION HEADERS */
+    /* ================= HEADERS ================= */
 
     .section-header {
         margin-bottom: 35px;
@@ -1564,7 +1729,7 @@ img {
     }
 
 
-    /* SOLUTIONS */
+    /* ================= SOLUTIONS ================= */
 
     .solutions-grid {
         grid-template-columns: 1fr;
@@ -1579,7 +1744,7 @@ img {
     }
 
 
-    /* BENEFITS */
+    /* ================= BENEFITS ================= */
 
     .benefits-grid {
         grid-template-columns: 1fr;
@@ -1606,7 +1771,7 @@ img {
     }
 
 
-    /* FEATURES */
+    /* ================= FEATURES ================= */
 
     .features-layout {
         grid-template-columns: 1fr;
@@ -1646,7 +1811,7 @@ img {
     }
 
 
-    /* TESTIMONIALS */
+    /* ================= TESTIMONIALS ================= */
 
     .testimonials-grid {
         grid-template-columns: 1fr;
@@ -1663,7 +1828,7 @@ img {
     }
 
 
-    /* PRICING */
+    /* ================= PRICING ================= */
 
     .billing-switch {
         margin-bottom: 35px;
@@ -1696,7 +1861,7 @@ img {
     }
 
 
-    /* TEAM */
+    /* ================= TEAM ================= */
 
     .team-grid {
         grid-template-columns: 1fr;
@@ -1716,7 +1881,7 @@ img {
     }
 
 
-    /* CTA */
+    /* ================= CTA ================= */
 
     .contact-section {
         padding: 50px 0 0;
@@ -1749,7 +1914,7 @@ img {
     }
 
 
-    /* FOOTER */
+    /* ================= FOOTER ================= */
 
     .footer {
         margin-top: 50px;
@@ -1793,6 +1958,22 @@ img {
    ========================================================= */
 
 @media (max-width: 400px) {
+
+    .logo-title {
+        font-size: 15px;
+    }
+
+    .btn-dark {
+        padding: 8px 9px;
+
+        font-size: 9px;
+    }
+
+    .language-btn {
+        padding: 0 7px;
+
+        font-size: 9px;
+    }
 
     .hero h1 {
         font-size: 30px;
