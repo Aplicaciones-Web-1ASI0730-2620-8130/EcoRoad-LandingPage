@@ -1213,106 +1213,195 @@ img {
 
 .footer {
     margin-top: 80px;
-
-    padding:
-        60px 0 25px;
+    padding: 60px 0 30px;
 
     background: #0c162a;
-
-    color: #b2bccd;
+    color: #8f99aa;
 }
+
+
+/* GRID PRINCIPAL */
 
 .footer-grid {
     display: grid;
 
-    grid-template-columns:
-        2fr 1fr 1.5fr 1.5fr;
+    grid-template-columns: 2fr 1fr 1.5fr 1.5fr;
 
-    gap: 50px;
+    gap: 55px;
 }
 
-.footer h2 {
-    margin-bottom: 15px;
+
+/* ECOROAD */
+
+.footer-brand {
+    max-width: 320px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+.footer-logo-icon {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+
+    background: white;
+
+    font-size: 20px;
+}
+
+.footer-logo h2 {
+    margin: 0;
 
     color: white;
+
+    font-size: 24px;
 }
 
-.footer h2 span {
-    color: #12b886;
+.footer-logo h2 span {
+    color: #20d19b;
 }
 
-.footer h4 {
-    margin-bottom: 15px;
+.footer-brand p {
+    margin-bottom: 16px;
 
+    color: #8f99aa;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+.footer-brand em {
     color: white;
 
     font-size: 12px;
 }
 
-.footer p {
+
+/* COLUMNAS */
+
+.footer-column h4 {
+    margin-bottom: 18px;
+
+    color: white;
+
+    font-size: 12px;
+
+    letter-spacing: 0.3px;
+}
+
+.footer-column p {
     margin-bottom: 8px;
 
-    font-size: 12px;
-}
-
-.footer a {
-    color: #23d5a1;
-}
-
-.copyright {
-    width: min(1200px, 90%);
-
-    margin:
-        45px auto 0;
-
-    padding-top: 25px;
-
-    border-top:
-        1px solid #21304b;
+    color: #8f99aa;
 
     font-size: 11px;
+
+    line-height: 1.6;
+}
+
+.footer-column a {
+    display: inline-block;
+
+    margin-bottom: 8px;
+
+    color: #21d5a0;
+
+    font-size: 11px;
+
+    font-weight: 600;
+}
+
+.footer-column a:hover {
+    text-decoration: underline;
+}
+
+.footer-cities {
+    margin-top: 12px;
 }
 
 
-/* =========================================================
-   RESPONSIVE TABLET
-   ========================================================= */
+/* PARTE INFERIOR */
+
+.footer-bottom {
+    width: min(1200px, 90%);
+
+    margin: 45px auto 0;
+
+    padding-top: 28px;
+
+    border-top: 1px solid #21304b;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+}
+
+.footer-bottom p {
+    color: #667085;
+
+    font-size: 10px;
+}
+
+.footer-links {
+    display: flex;
+
+    gap: 28px;
+}
+
+.footer-links a {
+    color: #667085;
+
+    font-size: 10px;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+
+/* RESPONSIVE */
 
 @media (max-width: 900px) {
 
-    .nav-links {
-        display: none;
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
     }
 
-    .solutions-grid,
-    .benefits-grid,
-    .features-layout,
-    .pricing-grid,
-    .testimonials-grid,
-    .team-grid,
+}
+
+
+@media (max-width: 600px) {
+
     .footer-grid {
         grid-template-columns: 1fr;
     }
 
-    .featured-plan {
-        transform: none;
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
     }
 
-    .hero-image {
-        height: 400px;
-    }
-
-    .telemetry-bar {
-        right: 20px;
-
+    .footer-links {
         flex-wrap: wrap;
     }
 
-    .team-grid {
-        max-width: 600px;
-    }
 }
-
 
 /* =========================================================
    RESPONSIVE MOBILE
