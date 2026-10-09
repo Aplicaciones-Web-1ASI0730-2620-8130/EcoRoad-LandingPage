@@ -2,6 +2,25 @@
 // EcoRoad Landing Page
 // ===============================
 
+// La landing y la aplicación Vue se publican como sitios separados.
+const signInLink = document.getElementById("signInText");
+const isLocalLanding = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+const appUrl = isLocalLanding ? "http://localhost:5173" : window.ECOROAD_APP_URL;
+
+if (signInLink) {
+    if (appUrl) {
+        signInLink.href = `${appUrl.replace(/\/$/, "")}/iam/login?redirect=%2Fprojects`;
+    } else {
+        signInLink.href = "#";
+        signInLink.addEventListener("click", (event) => {
+            event.preventDefault();
+            alert(currentLanguage === "es"
+                ? "La aplicación EcoRoad aún no está desplegada."
+                : "The EcoRoad application has not been deployed yet.");
+        });
+    }
+}
+
 
 // Feature accordions
 
