@@ -4,8 +4,20 @@
 
 // La landing y la aplicación Vue se publican como sitios separados.
 const signInLink = document.getElementById("signInText");
+const getStartedLink = document.getElementById("getStartedLink");
+const planButtons = document.querySelectorAll(".plan-button");
 const isLocalLanding = ["localhost", "127.0.0.1"].includes(window.location.hostname);
 const appUrl = isLocalLanding ? "http://localhost:5173" : window.ECOROAD_APP_URL;
+
+if (appUrl) {
+    const baseUrl = appUrl.replace(/\/$/, "");
+    if (getStartedLink) getStartedLink.href = `${baseUrl}/commercial/register`;
+    planButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+            window.location.href = `${baseUrl}/commercial/register`;
+        });
+    });
+}
 
 if (signInLink) {
     if (appUrl) {
