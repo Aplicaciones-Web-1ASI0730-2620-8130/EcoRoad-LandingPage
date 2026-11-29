@@ -27,9 +27,12 @@ if (appUrl) {
             window.location.href = `${baseUrl}/iam/login?redirect=%2Fprojects`;
         });
     }
-    planButtons.forEach((button) => {
+    // Plan cards are ordered Base, Professional, Enterprise; preselect that plan in the app.
+    const planIds = ["base", "professional", "enterprise"];
+    planButtons.forEach((button, index) => {
+        const plan = button.dataset.plan || planIds[index];
         button.addEventListener("click", () => {
-            window.location.href = `${baseUrl}/commercial/register`;
+            window.location.href = `${baseUrl}/commercial/register${plan ? `?plan=${plan}` : ""}`;
         });
     });
 }
