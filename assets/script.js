@@ -6,10 +6,13 @@
 const signInLink = document.getElementById("signInText");
 const getStartedLink = document.getElementById("getStartedLink");
 const planButtons = document.querySelectorAll(".plan-button");
-const appUrl = window.ECOROAD_APP_URL;
+// Accept either the app origin or a full login URL and keep only the base.
+const appUrl = (window.ECOROAD_APP_URL || "")
+    .replace(/\/+$/, "")
+    .replace(/\/iam\/login$/, "");
 
 if (appUrl) {
-    const baseUrl = appUrl.replace(/\/$/, "");
+    const baseUrl = appUrl;
     if (getStartedLink) getStartedLink.href = `${baseUrl}/commercial/register`;
     planButtons.forEach((button) => {
         button.addEventListener("click", () => {
@@ -20,7 +23,7 @@ if (appUrl) {
 
 if (signInLink) {
     if (appUrl) {
-        signInLink.href = `${appUrl.replace(/\/$/, "")}/iam/login?redirect=%2Fprojects`;
+        signInLink.href = `${appUrl}/iam/login?redirect=%2Fprojects`;
     } else {
         signInLink.href = "#";
         signInLink.addEventListener("click", (event) => {
