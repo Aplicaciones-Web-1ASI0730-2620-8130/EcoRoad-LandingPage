@@ -14,6 +14,19 @@ const appUrl = (window.ECOROAD_APP_URL || "")
 if (appUrl) {
     const baseUrl = appUrl;
     if (getStartedLink) getStartedLink.href = `${baseUrl}/commercial/register`;
+    // Each target segment lands on the registration view of the web application.
+    document.querySelectorAll(".segment-cta").forEach((link) => {
+        link.href = `${baseUrl}/commercial/register?segment=${encodeURIComponent(link.dataset.segment)}`;
+    });
+    const tryAppLink = document.getElementById("tryAppLink");
+    if (tryAppLink) tryAppLink.href = `${baseUrl}/iam/login?redirect=%2Fprojects`;
+    const playButton = document.querySelector(".play-button");
+    if (playButton) {
+        playButton.setAttribute("aria-label", "Open the EcoRoad web application");
+        playButton.addEventListener("click", () => {
+            window.location.href = `${baseUrl}/iam/login?redirect=%2Fprojects`;
+        });
+    }
     planButtons.forEach((button) => {
         button.addEventListener("click", () => {
             window.location.href = `${baseUrl}/commercial/register`;
@@ -82,21 +95,6 @@ billingButtons.forEach(button => {
 });
 
 
-// ===============================
-// Demo button
-// ===============================
-
-const playButton = document.querySelector(".play-button");
-
-if (playButton) {
-
-    playButton.addEventListener("click", () => {
-
-        alert("EcoRoad Live Monitoring Demo");
-
-    });
-
-}
 
 /* =========================================================
    LANGUAGE SWITCHER
@@ -131,7 +129,7 @@ const translations = {
             "Centralize, analyze, and automate environmental monitoring in real time. Prevent regulatory penalties and stop-work orders through continuous IoT telemetry for air, noise, water, and geo-referenced incident management on site.",
 
         getStarted: "Get Started →",
-        watchDemo: "▶ Watch Live Demo",
+        watchDemo: "▶ Try the Web App",
 
         solutionsTitle:
             "Specialized Solutions for the Highway Construction Sector",
@@ -172,10 +170,10 @@ const translations = {
             "Transform the Sustainability & Environmental Compliance of Your Road Infrastructure.",
 
         ctaDescription:
-            "Request a personalized 20-minute session with our road telemetry engineers and see how to detect non-compliance risks earlier.",
+            "Choose your segment and create your company account in the EcoRoad web application to register projects, sensors, alerts and incidents.",
 
-        guidedDemo: "Request Guided Demo",
-        specialist: "Speak with a Specialist"
+        guidedDemo: "I Build Roads: Create My Account",
+        specialist: "I Maintain Roads: Create My Account"
     },
 
 
@@ -202,7 +200,7 @@ const translations = {
             "Centraliza, analiza y automatiza el monitoreo ambiental en tiempo real. Previene sanciones regulatorias y paralizaciones mediante telemetría IoT continua para aire, ruido, agua y gestión georreferenciada de incidencias en obra.",
 
         getStarted: "Comenzar →",
-        watchDemo: "▶ Ver Demo en Vivo",
+        watchDemo: "▶ Probar la Aplicación Web",
 
         solutionsTitle:
             "Soluciones Especializadas para el Sector de Construcción Vial",
@@ -243,10 +241,10 @@ const translations = {
             "Transforma la Sostenibilidad y el Cumplimiento Ambiental de tu Infraestructura Vial.",
 
         ctaDescription:
-            "Solicita una sesión personalizada de 20 minutos con nuestros especialistas y descubre cómo reducir los riesgos de incumplimiento ambiental.",
+            "Elige tu segmento y crea la cuenta de tu empresa en la aplicación web de EcoRoad para registrar proyectos, sensores, alertas e incidencias.",
 
-        guidedDemo: "Solicitar Demo Guiada",
-        specialist: "Hablar con un Especialista"
+        guidedDemo: "Construyo Vías: Crear mi Cuenta",
+        specialist: "Mantengo Vías: Crear mi Cuenta"
     }
 
 };
