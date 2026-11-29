@@ -6,21 +6,40 @@
 const signInLink = document.getElementById("signInText");
 const getStartedLink = document.getElementById("getStartedLink");
 const planButtons = document.querySelectorAll(".plan-button");
-const appUrl = window.ECOROAD_APP_URL;
+// Accept either the app origin or a full login URL and keep only the base.
+const appUrl = (window.ECOROAD_APP_URL || "")
+    .replace(/\/+$/, "")
+    .replace(/\/iam\/login$/, "");
 
 if (appUrl) {
-    const baseUrl = appUrl.replace(/\/$/, "");
+    const baseUrl = appUrl;
     if (getStartedLink) getStartedLink.href = `${baseUrl}/commercial/register`;
-    planButtons.forEach((button) => {
+    // Each target segment lands on the registration view of the web application.
+    document.querySelectorAll(".segment-cta").forEach((link) => {
+        link.href = `${baseUrl}/commercial/register?segment=${encodeURIComponent(link.dataset.segment)}`;
+    });
+    const tryAppLink = document.getElementById("tryAppLink");
+    if (tryAppLink) tryAppLink.href = `${baseUrl}/iam/login?redirect=%2Fprojects`;
+    const playButton = document.querySelector(".play-button");
+    if (playButton) {
+        playButton.setAttribute("aria-label", "Open the EcoRoad web application");
+        playButton.addEventListener("click", () => {
+            window.location.href = `${baseUrl}/iam/login?redirect=%2Fprojects`;
+        });
+    }
+    // Plan cards are ordered Base, Professional, Enterprise; preselect that plan in the app.
+    const planIds = ["base", "professional", "enterprise"];
+    planButtons.forEach((button, index) => {
+        const plan = button.dataset.plan || planIds[index];
         button.addEventListener("click", () => {
-            window.location.href = `${baseUrl}/commercial/register`;
+            window.location.href = `${baseUrl}/commercial/register${plan ? `?plan=${plan}` : ""}`;
         });
     });
 }
 
 if (signInLink) {
     if (appUrl) {
-        signInLink.href = `${appUrl.replace(/\/$/, "")}/iam/login?redirect=%2Fprojects`;
+        signInLink.href = `${appUrl}/iam/login?redirect=%2Fprojects`;
     } else {
         signInLink.href = "#";
         signInLink.addEventListener("click", (event) => {
@@ -79,21 +98,6 @@ billingButtons.forEach(button => {
 });
 
 
-// ===============================
-// Demo button
-// ===============================
-
-const playButton = document.querySelector(".play-button");
-
-if (playButton) {
-
-    playButton.addEventListener("click", () => {
-
-        alert("EcoRoad Live Monitoring Demo");
-
-    });
-
-}
 
 /* =========================================================
    LANGUAGE SWITCHER
@@ -128,7 +132,7 @@ const translations = {
             "Centralize, analyze, and automate environmental monitoring in real time. Prevent regulatory penalties and stop-work orders through continuous IoT telemetry for air, noise, water, and geo-referenced incident management on site.",
 
         getStarted: "Get Started →",
-        watchDemo: "▶ Watch Live Demo",
+        watchDemo: "▶ Try the Web App",
 
         solutionsTitle:
             "Specialized Solutions for the Highway Construction Sector",
@@ -169,10 +173,10 @@ const translations = {
             "Transform the Sustainability & Environmental Compliance of Your Road Infrastructure.",
 
         ctaDescription:
-            "Request a personalized 20-minute session with our road telemetry engineers and discover how to eliminate non-compliance risks.",
+            "Choose your segment and create your company account in the EcoRoad web application to register projects, sensors, alerts and incidents.",
 
-        guidedDemo: "Request Guided Demo",
-        specialist: "Speak with a Specialist"
+        guidedDemo: "I Build Roads: Create My Account",
+        specialist: "I Maintain Roads: Create My Account"
     },
 
 
@@ -199,7 +203,7 @@ const translations = {
             "Centraliza, analiza y automatiza el monitoreo ambiental en tiempo real. Previene sanciones regulatorias y paralizaciones mediante telemetría IoT continua para aire, ruido, agua y gestión georreferenciada de incidencias en obra.",
 
         getStarted: "Comenzar →",
-        watchDemo: "▶ Ver Demo en Vivo",
+        watchDemo: "▶ Probar la Aplicación Web",
 
         solutionsTitle:
             "Soluciones Especializadas para el Sector de Construcción Vial",
@@ -240,10 +244,10 @@ const translations = {
             "Transforma la Sostenibilidad y el Cumplimiento Ambiental de tu Infraestructura Vial.",
 
         ctaDescription:
-            "Solicita una sesión personalizada de 20 minutos con nuestros especialistas y descubre cómo reducir los riesgos de incumplimiento ambiental.",
+            "Elige tu segmento y crea la cuenta de tu empresa en la aplicación web de EcoRoad para registrar proyectos, sensores, alertas e incidencias.",
 
-        guidedDemo: "Solicitar Demo Guiada",
-        specialist: "Hablar con un Especialista"
+        guidedDemo: "Construyo Vías: Crear mi Cuenta",
+        specialist: "Mantengo Vías: Crear mi Cuenta"
     }
 
 };
@@ -474,22 +478,66 @@ function changeLanguage(language) {
 
 /* CLICK */
 
+/* FULL-PAGE TEXT (assets/i18n-es.js) */
+
+const originalTexts = new Map();
+
+function translateTextNodes(language) {
+
+    if (language === "en") {
+        originalTexts.forEach((text, node) => {
+            if (node.isConnected) node.nodeValue = text;
+        });
+        originalTexts.clear();
+        return;
+    }
+
+    const dictionary = window.ECOROAD_ES || {};
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+
+    while (walker.nextNode()) {
+        const node = walker.currentNode;
+        const key = node.nodeValue.replace(/\s+/g, " ").trim();
+        if (!key || !dictionary[key] || originalTexts.has(node)) continue;
+        const [, lead, , trail] = node.nodeValue.match(/^(\s*)([\s\S]*?)(\s*)$/);
+        originalTexts.set(node, node.nodeValue);
+        node.nodeValue = `${lead}${dictionary[key]}${trail}`;
+    }
+}
+
+function setLanguage(language) {
+
+    currentLanguage = language;
+
+    if (language === "en") translateTextNodes("en");
+
+    changeLanguage(language);
+
+    if (language === "es") translateTextNodes("es");
+
+    try {
+        localStorage.setItem("ecoroad-language", language);
+    } catch {
+        // Storage can be unavailable (private mode); the switch still works.
+    }
+}
+
 if (languageToggle) {
 
     languageToggle.addEventListener("click", function () {
 
-        if (currentLanguage === "en") {
-
-            currentLanguage = "es";
-
-        } else {
-
-            currentLanguage = "en";
-
-        }
-
-        changeLanguage(currentLanguage);
+        setLanguage(currentLanguage === "en" ? "es" : "en");
 
     });
 
 }
+
+let savedLanguage = null;
+
+try {
+    savedLanguage = localStorage.getItem("ecoroad-language");
+} catch {
+    savedLanguage = null;
+}
+
+if (savedLanguage === "es") setLanguage("es");

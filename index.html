@@ -12,6 +12,20 @@
         EcoRoad | Environmental Road Monitoring
     </title>
 
+    <meta name="description"
+          content="EcoRoad: SaaS environmental monitoring for road construction and maintenance projects. IoT telemetry for air, noise, water and vibration, threshold alerts, incidents with evidence and PDF reports.">
+
+    <meta name="theme-color" content="#0f5132">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="EcoRoad | Environmental Road Monitoring">
+    <meta property="og:description"
+          content="Environmental monitoring, alerts, incidents and reports for highway and road projects.">
+    <meta property="og:image" content="assets/images/highway-hero.png">
+
+    <link rel="icon"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
+
     <link rel="stylesheet"
           href="assets/styles.css">
 
@@ -183,10 +197,9 @@
 
 
                     <a href="#features"
+                       id="tryAppLink"
                        class="btn btn-outline">
-
-                        ▶ Watch Live Demo
-
+                        ▶ Try the Web App
                     </a>
 
 
@@ -199,7 +212,7 @@
 
                     <img
                         src="assets/images/highway-hero.png"
-                        alt="Highway infrastructure project"
+                        alt="Highway under construction monitored by EcoRoad sensors"
                     >
 
 
@@ -210,7 +223,7 @@
 
 
                         <strong>
-                            142 Active IoT Nodes
+                            Live IoT Telemetry
                         </strong>
 
 
@@ -220,7 +233,7 @@
 
 
                         <span class="green-text">
-                            24ms Latency
+                            PM10 · dBA · pH · mm/s
                         </span>
 
 
@@ -230,7 +243,7 @@
 
 
                         <span>
-                            96.2% Regulatory Compliance
+                            Threshold-Based Alerts
                         </span>
 
 
@@ -417,26 +430,24 @@
 
 
                         <h3>
-                            Wildlife & Sensitive Habitat Protection
+                            Ground Vibration Monitoring
                         </h3>
 
 
                         <p>
 
-                            Satellite-tracked biological crossings,
-                            automated geofencing of sensitive buffer zones
-                            and environmental event tracking.
+                            Field accelerometers measure peak particle velocity (mm/s) near homes, bridges and heritage structures during compaction and blasting.
 
                         </p>
 
 
                         <div class="card-footer">
 
-                            GIS Satellite Monitoring
+                            Peak Particle Velocity
 
                             <span>•</span>
 
-                            Critical Habitat Alert
+                            Structure Protection
 
                         </div>
 
@@ -520,7 +531,7 @@
 
                             <span class="compliance">
 
-                                100% Compliance
+                                Preventive Alerts
 
                             </span>
 
@@ -533,7 +544,7 @@
 
 
                             <h3>
-                                Zero Shutdowns & Fines
+                                Fewer Stop-Work Risks
                             </h3>
 
 
@@ -549,7 +560,7 @@
 
                             <small>
 
-                                ✓ Immediate mitigation in under 15 minutes
+                                ✓ Incidents opened directly from each alert
 
                             </small>
 
@@ -618,7 +629,7 @@
 
                             <small>
 
-                                ✓ Save up to 85 monthly office hours
+                                ✓ PDF report built from stored measurements
 
                             </small>
 
@@ -679,10 +690,7 @@
 
                             <p>
 
-                                Direct task assignment to field crews
-                                with mandatory geo-tagged photo capture
-                                and digitally signed closeout reports
-                                directly from the offline mobile app.
+                                Assign each incident to a responsible person and record corrective actions, progress, comments, photo or PDF evidence and formal closeout in the responsive web app.
 
                             </p>
 
@@ -956,7 +964,7 @@
 
                             <button class="feature-title">
 
-                                Official Report Generation in PDF/A & GeoJSON
+                                Environmental Report Generation in PDF
 
                                 <span>⌃</span>
 
@@ -965,9 +973,7 @@
 
                             <div class="feature-content">
 
-                                One-click export of environmental compliance
-                                dossiers formatted for official reporting
-                                and environmental management documentation.
+                                Generate a project report from its measurements, alerts, incidents and evidence, and download it as a PDF. The report supports internal review; it does not certify compliance.
 
                             </div>
 
@@ -1252,7 +1258,7 @@
                         </div>
 
 
-                        <button class="plan-button">
+                        <button class="plan-button" data-plan="base">
 
                             Select Base Plan
 
@@ -1340,7 +1346,7 @@
                         </div>
 
 
-                        <button class="plan-button professional">
+                        <button class="plan-button professional" data-plan="professional">
 
                             Get Professional Plan
 
@@ -1373,7 +1379,7 @@
                             </li>
 
                             <li>
-                                ✓ PDF/A reports with digital signature
+                                ✓ PDF reports with signature field
                             </li>
 
                         </ul>
@@ -1421,7 +1427,7 @@
                         </div>
 
 
-                        <button class="plan-button enterprise">
+                        <button class="plan-button enterprise" data-plan="enterprise">
 
                             Contact Sales
 
@@ -1508,14 +1514,16 @@
 
                     <img
                         src="assets/images/Andy.png"
-                        alt="EcoRoad team member"
+                        alt="Andy Salcedo Muñoz, EcoRoad team member"
                     >
 
                 </div>
 
-                <h3>
+                <h3 class="team-name">Andy Salcedo Muñoz</h3>
+
+                <p class="team-role">
                     Software Engineer
-                </h3>
+                </p>
 
                 <p>
                     Software Engineering student focused on web
@@ -1535,14 +1543,16 @@
 
                     <img
                         src="assets/images/Eduardo.png"
-                        alt="EcoRoad team member"
+                        alt="Eduardo Guillén Chávez, EcoRoad team member"
                     >
 
                 </div>
 
-                <h3>
+                <h3 class="team-name">Eduardo Guillén Chávez</h3>
+
+                <p class="team-role">
                     Software Engineer
-                </h3>
+                </p>
 
                 <p>
                     Developer focused on efficient and scalable
@@ -1561,14 +1571,16 @@
 
                     <img
                         src="assets/images/Eduardo2.png"
-                        alt="EcoRoad team member"
+                        alt="Eduardo Taza Curay, EcoRoad team member"
                     >
 
                 </div>
 
-                <h3>
+                <h3 class="team-name">Eduardo Taza Curay</h3>
+
+                <p class="team-role">
                     Software Engineer
-                </h3>
+                </p>
 
                 <p>
                     Team member focused on project management,
@@ -1587,14 +1599,16 @@
 
                     <img
                         src="assets/images/Italo.jpeg"
-                        alt="EcoRoad team member"
+                        alt="Italo Pancorbo Amorós, EcoRoad team member"
                     >
 
                 </div>
 
-                <h3>
+                <h3 class="team-name">Italo Pancorbo Amorós</h3>
+
+                <p class="team-role">
                     Software Engineering
-                </h3>
+                </p>
 
                 <p>
                     Developer interested in web and mobile development,
@@ -1613,14 +1627,16 @@
 
                     <img
                         src="assets/images/Miguel.png"
-                        alt="EcoRoad team member"
+                        alt="Miguel Román López, EcoRoad team member"
                     >
 
                 </div>
 
-                <h3>
+                <h3 class="team-name">Miguel Román López</h3>
+
+                <p class="team-role">
                     Software Engineering
-                </h3>
+                </p>
 
                 <p>
                     Software Engineering student committed to
@@ -1653,18 +1669,17 @@
             </h2>
 
             <p>
-                Request a personalized 20-minute session with our road telemetry
-                engineers and discover how to eliminate non-compliance risks.
+                Choose your segment and create your company account in the EcoRoad web application to register projects, sensors, alerts and incidents.
             </p>
 
             <div class="cta-buttons">
 
-                <a href="#contact" class="btn btn-light">
-                    Request Guided Demo
+                <a href="#pricing" class="btn btn-light segment-cta" data-segment="construction">
+                    I Build Roads: Create My Account
                 </a>
 
-                <a href="#contact" class="btn btn-transparent">
-                    Speak with a Specialist
+                <a href="#pricing" class="btn btn-transparent segment-cta" data-segment="maintenance">
+                    I Maintain Roads: Create My Account
                 </a>
 
             </div>
@@ -1710,7 +1725,7 @@
             <p>Air Telemetry (PM10/PM2.5)</p>
             <p>Noise Monitoring (dBA)</p>
             <p>Water Quality (pH/NTU)</p>
-            <p>Wildlife Protection</p>
+            <p>Ground Vibration (mm/s)</p>
 
         </div>
 
@@ -1720,9 +1735,9 @@
 
             <h4>REGULATORY FRAMEWORK</h4>
 
-            <p>ISO 14001:2015 Certification</p>
+            <p>Aligned with ISO 14001:2015</p>
             <p>Highway Environmental Directives</p>
-            <p>Environmental Standards Compliance</p>
+            <p>Peruvian ECA and LMP references</p>
             <p>SHA-256 Cryptographic Vault</p>
 
         </div>
@@ -1776,6 +1791,7 @@
 
 
     <script src="assets/app-config.js"></script>
+    <script src="assets/i18n-es.js"></script>
     <script src="assets/script.js"></script>
 
 

@@ -1996,3 +1996,14 @@ img {
     }
 
 }
+
+/* Team member names (added with the role line) */
+.team-card .team-name {
+    margin-bottom: 4px;
+}
+
+.team-card .team-role {
+    color: #2e7d32;
+    font-weight: 600;
+    margin: 0 0 10px;
+}
