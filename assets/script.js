@@ -172,7 +172,7 @@ const translations = {
             "Transform the Sustainability & Environmental Compliance of Your Road Infrastructure.",
 
         ctaDescription:
-            "Request a personalized 20-minute session with our road telemetry engineers and discover how to eliminate non-compliance risks.",
+            "Request a personalized 20-minute session with our road telemetry engineers and see how to detect non-compliance risks earlier.",
 
         guidedDemo: "Request Guided Demo",
         specialist: "Speak with a Specialist"
