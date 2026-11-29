@@ -2,6 +2,7 @@
 // Keys are the English text with collapsed whitespace; script.js swaps them when ES is selected.
 window.ECOROAD_ES = {
     "SUSTAINABLE ROAD INFRASTRUCTURE TELEMETRY": "TELEMETRÍA PARA INFRAESTRUCTURA VIAL SOSTENIBLE",
+    "Skip to main content": "Saltar al contenido principal",
     "Home": "Inicio",
     "Solutions": "Soluciones",
     "Benefits": "Beneficios",
