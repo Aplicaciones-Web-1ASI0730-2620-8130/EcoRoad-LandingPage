@@ -475,22 +475,66 @@ function changeLanguage(language) {
 
 /* CLICK */
 
+/* FULL-PAGE TEXT (assets/i18n-es.js) */
+
+const originalTexts = new Map();
+
+function translateTextNodes(language) {
+
+    if (language === "en") {
+        originalTexts.forEach((text, node) => {
+            if (node.isConnected) node.nodeValue = text;
+        });
+        originalTexts.clear();
+        return;
+    }
+
+    const dictionary = window.ECOROAD_ES || {};
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+
+    while (walker.nextNode()) {
+        const node = walker.currentNode;
+        const key = node.nodeValue.replace(/\s+/g, " ").trim();
+        if (!key || !dictionary[key] || originalTexts.has(node)) continue;
+        const [, lead, , trail] = node.nodeValue.match(/^(\s*)([\s\S]*?)(\s*)$/);
+        originalTexts.set(node, node.nodeValue);
+        node.nodeValue = `${lead}${dictionary[key]}${trail}`;
+    }
+}
+
+function setLanguage(language) {
+
+    currentLanguage = language;
+
+    if (language === "en") translateTextNodes("en");
+
+    changeLanguage(language);
+
+    if (language === "es") translateTextNodes("es");
+
+    try {
+        localStorage.setItem("ecoroad-language", language);
+    } catch {
+        // Storage can be unavailable (private mode); the switch still works.
+    }
+}
+
 if (languageToggle) {
 
     languageToggle.addEventListener("click", function () {
 
-        if (currentLanguage === "en") {
-
-            currentLanguage = "es";
-
-        } else {
-
-            currentLanguage = "en";
-
-        }
-
-        changeLanguage(currentLanguage);
+        setLanguage(currentLanguage === "en" ? "es" : "en");
 
     });
 
 }
+
+let savedLanguage = null;
+
+try {
+    savedLanguage = localStorage.getItem("ecoroad-language");
+} catch {
+    savedLanguage = null;
+}
+
+if (savedLanguage === "es") setLanguage("es");
